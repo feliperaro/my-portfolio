@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<title>Felipe Ramos Roque - Senior AI &amp; Automation Engineer - CV</title>
+<style>
+  /* ATS-safe: single column, no tables, no floats, no columns, no images, black text. */
+  @page { size: A4; margin: 14mm 15mm; }
+
+  html { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+
+  body {
+    font-family: Calibri, "Segoe UI", Arial, sans-serif;
+    font-size: 10pt;
+    line-height: 1.22;
+    color: #000;
+    background: #fff;
+    max-width: 190mm;
+    margin: 0 auto;
+    padding: 14mm 15mm;
+    /* ATS: keep fi/fl/ff out of the PDF text layer, or "Artificial" extracts as
+       "Arti<ligature>cial" and keyword matching misses it. */
+    font-variant-ligatures: none;
+    -webkit-font-feature-settings: "liga" 0, "clig" 0;
+    font-feature-settings: "liga" 0, "clig" 0;
+  }
+
+  h1 {
+    font-size: 18pt;
+    line-height: 1.1;
+    margin: 0 0 2pt;
+    letter-spacing: 0.3pt;
+  }
+
+  .headline {
+    font-size: 11pt;
+    font-weight: bold;
+    margin: 0 0 4pt;
+  }
+
+  .contact {
+    font-size: 9pt;
+    margin: 0 0 12pt;
+  }
+
+  h2 {
+    font-size: 10.5pt;
+    text-transform: uppercase;
+    letter-spacing: 0.6pt;
+    margin: 9pt 0 3pt;
+    padding-bottom: 2pt;
+    border-bottom: 1pt solid #000;
+  }
+
+  h3 {
+    font-size: 10pt;
+    margin: 6pt 0 0;
+  }
+
+  .meta {
+    font-size: 9pt;
+    font-style: italic;
+    margin: 0 0 3pt;
+  }
+
+  p { margin: 0 0 5pt; }
+
+  ul { margin: 2pt 0 4pt; padding-left: 15pt; }
+  li { margin-bottom: 1.5pt; break-inside: avoid; page-break-inside: avoid; }
+
+  .skills p { margin: 0 0 3pt; }
+
+  a { color: #000; text-decoration: none; }
+
+  /* Keep a job block from splitting across pages where the browser allows it. */
+  .entry { break-inside: avoid; page-break-inside: avoid; }
+  .entry.long { break-inside: auto; page-break-inside: auto; }
+
+  @media print {
+    body { padding: 0; max-width: none; }
+  }
+</style>
+</head>
+<body>
+
+<h1>Felipe Ramos Roque</h1>
+<p class="headline">Senior AI &amp; Automation Engineer | AI Agents &amp; Cloud Solutions | Python &amp; TypeScript Developer</p>
+<p class="contact">
+  São Paulo, Brazil &bull; <a href="mailto:feliperoque.dev@gmail.com">feliperoque.dev@gmail.com</a><br />
+  <a href="https://www.linkedin.com/in/feliperamosroque/">linkedin.com/in/feliperamosroque</a> &bull; <a href="https://github.com/feliperaro">github.com/feliperaro</a> &bull; <a href="https://feliperamosroque.vercel.app/">feliperamosroque.vercel.app</a><br />
+  Open to remote roles worldwide - available as an international contractor
+</p>
+
+<h2>Professional Summary</h2>
+<p>
+  AI and automation engineer with six years of turning business processes into reliable software. Started in RPA at
+  an automation provider creating automations for areas such as insurance, healthcare, and logistics, spent years owning
+  automations end to end in healthcare operations, and now focus on AI agents in production. Comfortable working directly
+  with the people who own a process, taking a project from discovery to production support, and keeping AI-assisted code
+  under review. Also run an independent consultancy. Postgraduate in Artificial Intelligence for Developers.
+</p>
+
+<h2>Technical Skills</h2>
+<div class="skills">
+  <p><strong>Software Engineering:</strong> Python, TypeScript, SQL, FastAPI, Node.js, React, Next.js, REST APIs, Automated Testing, CI/CD, Git, Docker, Kubernetes, PostgreSQL, MongoDB, Redis</p>
+  <p><strong>Automation &amp; Integration:</strong> RPA, n8n, Selenium, ERP / CRM / WMS / Ticketing Integration, WhatsApp Business Platform, Webhooks</p>
+  <p><strong>Agents &amp; Orchestration:</strong> LLM Agent Development, LangGraph (StateGraph), LangChain, Multi-Agent Systems, Routing &amp; Specialist Agents, Tool Use &amp; Function Calling, Tool Schemas, Conversation Checkpointing, Human-in-the-Loop Handoff, LLM Integration (OpenAI, Anthropic, Azure OpenAI)</p>
+  <p><strong>Prompt &amp; Context Engineering:</strong> System Prompt Design, Persona &amp; Conduct Control, Output Format Enforcement, Prompt &amp; Configuration Versioning, Structured Outputs with Schema Validation, Retry &amp; Fallback Logic, Token Budgeting, Prompt Caching, Context Compaction, Long-Session Memory</p>
+  <p><strong>Retrieval &amp; RAG:</strong> Retrieval-Augmented Generation (RAG), Hybrid Retrieval (BM25 + FAISS), Reciprocal Rank Fusion, Cross-Encoder Reranking, Vector Stores (FAISS, Chroma), Embeddings, Per-Tenant Knowledge Bases</p>
+  <p><strong>Evaluation &amp; Observability:</strong> Behavioral Test Suites, CI-Gated Evaluation, LLM-as-Judge Scoring Against Explicit Rules, Prompted vs Fine-Tuned Model Comparison (Accuracy &amp; Latency), Pre-Release Rehearsal on the Real Model, Answer Rating Feedback, Tracing (Langfuse, LangSmith, OpenTelemetry)</p>
+  <p><strong>Safety &amp; Privacy:</strong> Output Guardrails, Prompt Injection Defense, Least-Privilege Access for Agent Tools, Aggregate-Only Data Scopes, Small-Group Suppression, Human Approval Gates</p>
+  <p><strong>Ownership &amp; Judgment:</strong> End-to-end delivery from discovery to production support; deciding what the agent must refuse or escalate; reviewing AI-generated code before it ships</p>
+  <p><strong>Working With People:</strong> Requirements discovery with process owners; turning domain rules into testable behavior; raising requirement gaps before building; written design notes and decision records</p>
+  </div>
+
+<h2>Professional Experience</h2>
+
+<div class="entry long">
+  <h3>AI Engineer</h3>
+  <p class="meta">BasicX Solutions - São Paulo, SP, Brazil | October 2025 - Present</p>
+  <ul>
+    <li>Co-build and operate a multi-tenant conversational AI platform on WhatsApp for clients across healthcare, veterinary, retail, real estate, fitness, and beauty, deployed as isolated Kubernetes services.</li>
+    <li>Engineered the core agent as a hand-built LangGraph StateGraph with explicit transitions - intent classification, retrieval, a tool-calling loop, an LLM supervisor, and human-handoff detection - with checkpointed conversation state, token budgets, prompt caching, and context compaction for long sessions.</li>
+    <li>Implemented a supervisor and guardrail layer enforcing brand voice, validated structured output with retry and fallback, age gating, crisis-trigger detection, and prompt-injection defenses, backed by a behavioral test suite and LLM-as-judge scoring against explicit rules, so invalid or unsafe replies are caught before the end user sees them.</li>
+    <li>Built hybrid retrieval (BM25 and FAISS fused with Reciprocal Rank Fusion, cross-encoder reranking) over per-tenant stores, and a routing agent with up to nine named specialists per tenant; instrumented with Langfuse, LangSmith, and OpenTelemetry tracing.</li>
+    <li>Co-build the company's data platform: it ingests ERP, CRM, and scheduling sources into Bronze, Silver, and Gold layers and serves business indicators, dashboards, and an AI assistant that answers from certified metric definitions. The assistant states how much of the requested period actually has data, and tables holding personal data are protected by policy (aggregate-only tool scope, small-group suppression, person-column detection).</li>
+    <li>Made assistant releases safer: an admin-only candidate channel to test a new version on real data before rollout, local rehearsal scenarios run against the real model and production image, and in-product answer ratings that feed a suggestions queue.</li>
+    <li>Built the backend of the commercial sales pipeline (FastAPI, PostgreSQL), porting an n8n workflow to a service with server-side pagination, dynamic filters, stage counters, per-user preferences, and role-based visibility for the pipeline front end.</li>
+    <li>Delivered business-system integrations: an ERP-to-WMS fulfillment integrator (state-table polling worker for orders and invoice receipt), a lead-distribution pipeline that deduplicates contacts and assigns them round-robin to sales agents, a deterministic payroll-billing audit engine with a human approval gate, and n8n-to-Python migrations.</li>
+    <li>Use Claude Code daily for development and review, checking AI-generated code before it reaches the shared tests and CI.</li>
+  </ul>
+</div>
+
+<div class="entry">
+  <h3>Independent Consultant</h3>
+  <p class="meta">FEROQ - Worldwide | 2021 - Present</p>
+  <ul>
+    <li>Independent consultancy delivering intelligent process automation, AI agents, and full-stack applications to clients across healthcare, finance, and logistics.</li>
+    <li>Own the full lifecycle with minimal supervision - requirements discovery, architecture, development, cloud deployment, and support - in Python, TypeScript, Node.js, and React with automated tests and CI/CD.</li>
+  </ul>
+</div>
+
+<div class="entry">
+  <h3>Senior RPA Developer</h3>
+  <p class="meta">Fiibo - Fortaleza, CE, Brazil | April 2024 - September 2025</p>
+  <ul>
+    <li>Delivered 20+ production automations for healthcare provider operations, owning each end to end from process discovery and documentation through development, deployment, and support.</li>
+    <li>Replaced manual back-office workflows across multiple business fronts, removing over 500 hours of manual processing per month and eliminating a class of data-entry error.</li>
+    <li>Built AI agents and n8n automations for internal teams and client accounts, and Python automations (Selenium, Pandas, OpenCV) for interfaces with no API, with dashboards for failures and throughput.</li>
+  </ul>
+</div>
+
+<div class="entry">
+  <h3>RPA Analyst Developer</h3>
+  <p class="meta">Cadmus IT Solutions - São Paulo, SP, Brazil | March 2022 - September 2022</p>
+  <ul>
+    <li>Automated finance and IT asset management processes, and employee onboarding and offboarding, working directly with process owners - including correcting inherited automations whose business logic did not match what they needed.</li>
+    <li>Led the Python RPA squad's technical work, guiding one to two developers and up to three interns, and introduced the team's first standards for project structure, code review, and documentation.</li>
+  </ul>
+</div>
+
+<div class="entry">
+  <h3>Python Developer</h3>
+  <p class="meta">BPA Technologies - São Paulo, SP, Brazil | December 2020 - March 2022</p>
+  <ul>
+    <li>Started my career as a Python developer, building bots that take repetitive, rule-driven work off people's desks and keep it running reliably in production.</li>
+    <li>Delivered process automation into client operations across insurance, healthcare, financial services, logistics, and consumer products at an RPA-as-a-service provider, owning four to five automations from discovery through rollout and production support.</li>
+  </ul>
+</div>
+
+<h2>Education</h2>
+
+<div class="entry">
+  <h3>Postgraduate Degree, Artificial Intelligence for Developers</h3>
+  <p class="meta">FIAP (Postech) - São Paulo, Brazil | August 2024 - June 2025</p>
+</div>
+<div class="entry">
+  <h3>Associate Degree, Information Technology</h3>
+  <p class="meta">Tamwood Careers College - Toronto, Canada | July 2023 - December 2023</p>
+</div>
+<div class="entry">
+  <h3>Bachelor's Degree, Systems Analysis and Development</h3>
+  <p class="meta">FIAP - São Paulo, SP, Brazil | February 2020 - December 2021</p>
+</div>
+<div class="entry">
+  <h3>Technical Degree, Information Technology</h3>
+  <p class="meta">Senac - Taboão da Serra, SP, Brazil | February 2019 - July 2020</p>
+</div>
+
+<h2>Languages</h2>
+<p>English: Fluent</p>
+<p>Portuguese: Native</p>
+<p>Spanish: Intermediate</p>
+
+</body>
+</html>

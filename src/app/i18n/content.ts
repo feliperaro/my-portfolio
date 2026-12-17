@@ -19,9 +19,19 @@ export type WorkItem = TimelineItem & {
   description: string;
 };
 
+/*
+  A project says what the problem was, what my part was, what I built and decided,
+  and what came of it. Qualitative first: a number appears only where it is the
+  finding itself. Private client work names no client and links no repository --
+  `kind` says so plainly instead.
+*/
 export type Project = {
   title: string;
-  description: string;
+  kind: string;
+  role: string;
+  problem: string;
+  highlights: string[];
+  outcome: string;
   stack: string[];
   repoUrl?: string;
   liveUrl?: string;
@@ -36,7 +46,6 @@ export type Dictionary = {
     contact: string;
   };
   hero: {
-    greeting: string;
     title: string;
     subtitle: string;
     pitch: string;
@@ -56,6 +65,7 @@ export type Dictionary = {
     title: string;
     note: string;
     viewLive: string;
+    labels: { problem: string; built: string; outcome: string };
     items: Project[];
   };
   experience: {
@@ -122,12 +132,11 @@ export const content: Record<Locale, Dictionary> = {
       contact: "Contact",
     },
     hero: {
-      greeting: "Hi, my name is",
-      title: "Senior AI & Automation Engineer",
+      title: "AI & Automation Engineer",
       subtitle:
         "RPA & Cloud Solutions · Python & TypeScript Developer · Innovating Business Processes",
       pitch:
-        "I build AI agents that run in production — multi-agent systems with retrieval, guardrails and tracing, talking to real customers for 22 brands across healthcare, retail and real estate. Before that, 20+ RPA automations taught me what actually breaks in a business process.",
+        "Creating AI agents, automations and software — multi-agent systems working with real customers for brands across healthcare, retail and real estate. Before that, RPA taught me what actually breaks in a business process.",
       viewWork: "View my work",
       getInTouch: "Get in touch",
       downloadCV: "Download CV",
@@ -145,45 +154,109 @@ export const content: Record<Locale, Dictionary> = {
       groups: [
         { label: "AI & Agents", items: ["AI Agents", "LangGraph", "LangChain", "RAG", "Guardrails"] },
         // Evaluation and tracing are the half of agent work that job posts screen
-        // on and portfolios forget. Six groups also fill the 2-column grid evenly;
-        // five left the last one alone in its row.
+        // on and portfolios forget. The last two groups are the people side: 12 of
+        // 40 items, so the page reads 70% technical and 30% working style. Eight
+        // groups also fill the 2-column grid evenly. Keep the ratio if items change,
+        // and keep every soft item one that an experience entry can back up.
         { label: "Evaluation & Observability", items: ["Evals", "Langfuse", "LangSmith", "OpenTelemetry"] },
         { label: "Languages", items: ["Python", "TypeScript", "JavaScript", "Java"] },
         { label: "Backend & Web", items: ["FastAPI", "Node.js", "React", "Next.js", "REST APIs"] },
         { label: "Automation", items: ["RPA", "n8n", "Selenium", "OpenCV"] },
         { label: "Data & Cloud", items: ["Kubernetes", "Azure OpenAI", "PostgreSQL", "MongoDB", "Redis", "CI/CD"] },
+        {
+          label: "Working With People",
+          items: ["Requirements Discovery", "Working with Process Owners", "Written Communication", "Technical Documentation", "Mentoring Developers", "Cross-Team Collaboration"],
+        },
+        {
+          label: "Judgment & Ownership",
+          items: ["End-to-End Ownership", "Trade-off Analysis", "Risk & Privacy Awareness", "Knowing When to Escalate", "Code Review", "Self-Directed Learning"],
+        },
       ],
     },
     projects: {
       title: "Projects",
-      note: "Client work is closed-source. The two repositories linked here are public, and the first one runs its own evaluation suite on a fresh clone without an API key.",
+      note: "The two open-source projects are public and runnable. The two production ones are client work, so they describe what I built and decided rather than link to code.",
       viewLive: "View live →",
+      labels: { problem: "The problem", built: "What I built and decided", outcome: "Outcome" },
       items: [
         {
           title: "support-agent",
-          description:
-            "An open-source support agent built to show production practice rather than a demo: hybrid retrieval, tool-level access control that refuses privileged actions before identity is verified, output guardrails, and an evaluation suite that scores the agent's behavior in CI with no API key.",
+          kind: "Open source",
+          role: "Sole author",
+          problem:
+            "An agent demo only shows the happy path. What decides whether an agent can face customers is what it does when someone insists, when the retrieved document does not cover the question, or when the person asking cannot prove who they are.",
+          highlights: [
+            "Privileged actions are refused by the tool layer before identity is verified, so the rule holds even if the model is talked into trying.",
+            "Hybrid retrieval, and output guardrails that block invented prices instead of hoping the prompt prevents them.",
+            "An evaluation suite that scores behavior, not wording: which tool ran, in what order, and whether the answer is grounded in what was retrieved. It runs on a fresh clone with no API key.",
+            "It reports \"unrecorded\" and \"failing\" as different facts, and the README names the cases that currently fail.",
+          ],
+          outcome:
+            "A public, runnable record of how I judge whether an agent is ready for customers, including where this one is not.",
           stack: ["Python", "LangGraph", "Anthropic API", "GitHub Actions"],
           repoUrl: "https://github.com/feliperaro/support-agent",
         },
         {
-          title: "Multi-Tenant AI Agent Platform",
-          description:
-            "Conversational AI serving 22 client brands in production as isolated Kubernetes services — a hand-written LangGraph state machine with tool calling, hybrid BM25 + FAISS retrieval, per-customer memory, guardrails and human handoff, traced with Langfuse and LangSmith.",
+          title: "support-router-lora",
+          kind: "Open source · experiment",
+          role: "Sole author",
+          problem:
+            "Could a small model, fine-tuned on a single 6 GB graphics card, take over the routing step from a large prompted model?",
+          highlights: [
+            "Built a labelled dataset (written with Claude, reviewed by me) with hard held-out cases, and a check that no test message is a paraphrase of a training one.",
+            "Compared it against keyword rules, the untuned model and two prompted models, using the production routing prompt unchanged.",
+            "Read the errors, not just the score: the model had learned keywords rather than the category boundaries, and it misrouted security reports.",
+          ],
+          outcome:
+            "The answer was no for the hard cases: 96% on easy validation data but 74% on ambiguous messages, against 97% for the large model. I published the negative result with its limits, and the next step I would take.",
+          stack: ["Python", "PyTorch", "LoRA", "Hugging Face"],
+          repoUrl: "https://github.com/feliperaro/support-router-lora",
+        },
+        {
+          title: "Multi-tenant AI agent platform",
+          kind: "Production · BasicX Solutions",
+          role: "Co-built with a colleague",
+          problem:
+            "Businesses wanted an assistant on WhatsApp that sounds like their brand, knows their catalogue and hands over to a person when it should, and every brand needed it configured differently.",
+          highlights: [
+            "The conversation is an explicit state machine rather than one prompt: classification, retrieval, tool use, a supervisor review and human handoff are separate states, with checkpointed memory.",
+            "Rules that must be exact, such as age gating and crisis triggers, live in code and tests instead of the prompt.",
+            "Each brand gets its own isolated service, knowledge base and validated, versioned configuration, so one client's change cannot touch another's.",
+            "Traced end to end, with concurrency tests for the failures that only appear with several replicas running.",
+          ],
+          outcome:
+            "Running in production for 22 brands across healthcare, retail, real estate and other sectors. Client work, so there is no public repository.",
           stack: ["LangGraph", "Python", "FastAPI", "Kubernetes"],
         },
         {
-          title: "Healthcare RPA Suite",
-          description:
-            "20+ automations for healthcare provider processes, delivered end-to-end from requirements to production — removing over 500 hours of manual processing per month across multiple business fronts and handling tens of thousands of records monthly.",
-          stack: ["Python", "RPA", "Selenium"],
+          title: "A copilot that knows when the data is not enough",
+          kind: "Production · BasicX Solutions",
+          role: "Built parts of it, alongside colleagues",
+          problem:
+            "When someone asks a data copilot a business question, they need to know whether to trust the number. A plausible figure from incomplete data is worse than no figure.",
+          highlights: [
+            "Answers come from certified metric definitions, and say how much of the requested period actually has data instead of quietly filling the gap.",
+            "Tables that hold personal data are protected by policy: aggregate-only access, suppression of tiny groups, and detection of person-identifying columns.",
+            "A new copilot version goes through an admin-only candidate channel on real data before anyone else sees it, backed by rehearsal scenarios run against the real model.",
+          ],
+          outcome:
+            "A copilot that can say it does not have enough data for a question, and a release path that catches regressions before users do. Client work, so there is no public repository.",
+          stack: ["JavaScript", "MCP", "Claude"],
         },
         {
-          title: "Correios Tracking Automation",
-          description:
-            "Python RPA against a site with no API: drives package tracking through Selenium, with structured logging and JSON output. Small, public, and representative of the automation work that is otherwise all behind client NDAs.",
-          stack: ["Python", "Selenium"],
-          repoUrl: "https://github.com/feliperaro/automacao-correios",
+          title: "Healthcare operations automation",
+          kind: "Production · Fiibo",
+          role: "Owned each automation end to end",
+          problem:
+            "A healthcare provider's back office ran on repetitive manual work across several business fronts, and much of it lived in systems with no API.",
+          highlights: [
+            "Took each of 20+ automations from watching how the work actually happens, including the exceptions, through to deployment and support.",
+            "Drove web, desktop and image-based interfaces where nothing else would connect, in Python.",
+            "Added monitoring dashboards so the people depending on an automation could see failures and throughput without asking me.",
+          ],
+          outcome:
+            "Over 500 hours of manual processing a month removed, a lower-bound estimate of mine, plus a class of data-entry error that stopped happening.",
+          stack: ["Python", "RPA", "Selenium", "OpenCV"],
         },
       ],
     },
@@ -291,7 +364,7 @@ export const content: Record<Locale, Dictionary> = {
     },
     contact: {
       title: "Get in touch",
-      text: "Open to opportunities with people and companies focused on changing the world through technology, automation, and innovation. Have a project in mind or want to collaborate? My inbox is always open.",
+      text: "Open to opportunities with people and companies focused on changing the world through technology and innovation. Have a project in mind or want to collaborate?",
       cta: "Say hello",
     },
     footer: {
@@ -302,13 +375,13 @@ export const content: Record<Locale, Dictionary> = {
     // person behind it. Nothing here may imply staff, offices, or headcount,
     // and the 22-brand platform belongs to his BasicX role, not to FEROQ.
     feroq: {
-      eyebrow: "Independent consultancy · Since 2021",
-      tagline: "AI agents and process automation, delivered end to end.",
+      eyebrow: "AI · Automation · Software — since 2021",
+      tagline: "AI agents, process automation and custom software, built to run in production.",
       intro:
-        "FEROQ is the practice I run for direct client work: applied AI, intelligent process automation, and the software that has to exist around them. One engineer, accountable from the first discovery call through to production support — no handoffs, no account managers, nobody standing between you and the person writing the code.",
+        "FEROQ builds AI agents, intelligent process automation and the software around them for businesses that need results, not experiments. Every project is owned end to end, from the first discovery call through to production support: one point of contact, no handoffs, and a direct line to engineering.",
       ctaPrimary: "Start a conversation",
-      ctaSecondary: "See my engineering work",
-      servicesTitle: "What I take on",
+      ctaSecondary: "Meet the founder",
+      servicesTitle: "What we deliver",
       services: [
         {
           title: "AI agents that survive production",
@@ -323,38 +396,38 @@ export const content: Record<Locale, Dictionary> = {
         {
           title: "The software around it",
           description:
-            "APIs, internal tools, dashboards and web applications in TypeScript and Python. The integration work that makes an automation genuinely useful is usually most of the job, so I do that too.",
+            "APIs, internal tools, dashboards and web applications in TypeScript and Python. The integration work that makes an automation genuinely useful is usually most of the job, so it is part of every engagement.",
         },
       ],
-      approachTitle: "How I work",
+      approachTitle: "How we work",
       approach: [
         {
           title: "Discovery before code",
           description:
-            "I start by watching what actually happens today, including the exceptions your team handles without thinking about them. Most automation projects fail here rather than in the code.",
+            "Every engagement starts by mapping what actually happens today, including the exceptions your team handles without thinking about them. Most automation projects fail here rather than in the code.",
         },
         {
-          title: "One person accountable",
+          title: "End-to-end ownership",
           description:
-            "You work directly with me for requirements, architecture, delivery and support. Nothing gets lost being passed between a salesperson, an analyst and a developer.",
+            "Requirements, architecture, delivery and support stay with one accountable lead. Nothing gets lost being passed between a salesperson, an analyst and a developer.",
         },
         {
           title: "Built to be maintained",
           description:
-            "Automated tests, CI/CD and monitoring from the start. What I deliver should keep running when I am not watching it, and make sense to whoever picks it up next.",
+            "Automated tests, CI/CD and monitoring from day one. What we deliver keeps running unattended, and stays clear to whoever maintains it next.",
         },
       ],
-      aboutTitle: "Who you would be working with",
+      aboutTitle: "Leadership",
       aboutParagraphs: [
-        "FEROQ is me — Felipe Ramos Roque, an applied AI engineer based in São Paulo. I have taken on independent client work under this name since 2021, alongside full-time engineering roles.",
-        "Day to day I co-build and operate a multi-tenant AI agent platform running in production on Kubernetes: LangGraph state machines with hybrid retrieval, guardrails and end-to-end tracing. Before moving into agent architecture I delivered 20+ production RPA automations for healthcare operations, which is why I approach AI differently from most — I know what breaks in a business process, not just how to prompt around it.",
-        "Portuguese native, English fluent. I work remotely with clients worldwide from UTC−3, which overlaps a full US business day.",
+        "FEROQ was founded in 2021 by Felipe Ramos Roque, an applied AI engineer based in São Paulo, who leads every engagement directly.",
+        "His background spans both sides of the shift in enterprise automation: 20+ production RPA automations for healthcare operations, and today multi-tenant AI agent platforms in production — LangGraph state machines with hybrid retrieval, guardrails and end-to-end tracing. That is why FEROQ approaches AI from the business process, not the prompt.",
+        "We serve clients worldwide, remotely, from UTC−3 — a full overlap with the US business day — in English or Portuguese.",
       ],
       contactTitle: "Have a process worth automating?",
       contactText:
-        "Tell me what the work looks like today — what your team does by hand, where it breaks, and what it costs you. If it is a good fit I will tell you how I would approach it. If it is not, I will say so.",
-      contactCta: "Email me",
-      backLink: "Felipe's engineering portfolio",
+        "Tell us what the work looks like today — what your team does by hand, where it breaks, and what it costs you. If it is a good fit, you get a clear proposal for how we would approach it. If it is not, we will say so.",
+      contactCta: "Get in touch",
+      backLink: "Founder's engineering portfolio",
     },
   },
 
@@ -367,12 +440,11 @@ export const content: Record<Locale, Dictionary> = {
       contact: "Contato",
     },
     hero: {
-      greeting: "Olá, meu nome é",
-      title: "Engenheiro Sênior de IA & Automação",
+      title: "Engenheiro de IA & Automação",
       subtitle:
         "RPA & Soluções em Nuvem · Desenvolvedor Python & TypeScript · Inovando Processos de Negócio",
       pitch:
-        "Construo agentes de IA que rodam em produção — sistemas multiagente com retrieval, guardrails e tracing, conversando com clientes reais de 22 marcas em saúde, varejo e mercado imobiliário. Antes disso, mais de 20 automações de RPA me ensinaram o que realmente quebra em um processo de negócio.",
+        "Criando agentes de IA, automações e software — sistemas multiagente atendendo clientes reais de marcas em saúde, varejo e mercado imobiliário. Antes disso, o RPA me ensinou o que realmente quebra em um processo de negócio.",
       viewWork: "Ver meu trabalho",
       getInTouch: "Entrar em contato",
       downloadCV: "Baixar CV",
@@ -394,38 +466,100 @@ export const content: Record<Locale, Dictionary> = {
         { label: "Backend & Web", items: ["FastAPI", "Node.js", "React", "Next.js", "APIs REST"] },
         { label: "Automação", items: ["RPA", "n8n", "Selenium", "OpenCV"] },
         { label: "Dados & Cloud", items: ["Kubernetes", "Azure OpenAI", "PostgreSQL", "MongoDB", "Redis", "CI/CD"] },
+        {
+          label: "Trabalho com Pessoas",
+          items: ["Levantamento de Requisitos", "Trabalho com Donos de Processo", "Comunicação Escrita", "Documentação Técnica", "Mentoria de Desenvolvedores", "Colaboração entre Times"],
+        },
+        {
+          label: "Julgamento & Responsabilidade",
+          items: ["Responsabilidade Ponta a Ponta", "Análise de Trade-offs", "Atenção a Risco e Privacidade", "Saber Quando Escalar", "Code Review", "Aprendizado Autônomo"],
+        },
       ],
     },
     projects: {
       title: "Projetos",
-      note: "O trabalho para clientes é fechado. Os dois repositórios linkados aqui são públicos, e o primeiro roda a própria suíte de avaliação em um clone novo, sem chave de API.",
+      note: "Os dois projetos open-source são públicos e podem ser executados. Os dois de produção são trabalho para clientes, então descrevem o que construí e decidi em vez de linkar para código.",
       viewLive: "Ver online →",
+      labels: { problem: "O problema", built: "O que construí e decidi", outcome: "Resultado" },
       items: [
         {
           title: "support-agent",
-          description:
-            "Um agente de suporte open-source feito para mostrar prática de produção, não uma demo: retrieval híbrido, controle de acesso na camada de ferramentas que recusa ações privilegiadas antes da verificação de identidade, guardrails de saída e uma suíte de avaliação que pontua o comportamento do agente na CI, sem chave de API.",
+          kind: "Open source",
+          role: "Autor único",
+          problem:
+            "Uma demo de agente só mostra o caminho feliz. O que decide se um agente aguenta atender clientes é o que ele faz quando alguém insiste, quando o documento recuperado não cobre a pergunta ou quando quem pergunta não consegue provar quem é.",
+          highlights: [
+            "Ações privilegiadas são recusadas pela camada de ferramentas antes da verificação de identidade, então a regra vale mesmo que o modelo seja convencido a tentar.",
+            "Retrieval híbrido e guardrails de saída que bloqueiam preços inventados, em vez de torcer para o prompt evitar.",
+            "Uma suíte de avaliação que pontua comportamento, não redação: qual ferramenta rodou, em que ordem e se a resposta está ancorada no que foi recuperado. Roda em um clone novo, sem chave de API.",
+            "Ela separa \"não gravado\" de \"falhando\" como fatos diferentes, e o README nomeia os casos que falham hoje.",
+          ],
+          outcome:
+            "Um registro público e executável de como avalio se um agente está pronto para clientes, incluindo onde este ainda não está.",
           stack: ["Python", "LangGraph", "Anthropic API", "GitHub Actions"],
           repoUrl: "https://github.com/feliperaro/support-agent",
         },
         {
-          title: "Plataforma Multi-Tenant de Agentes de IA",
-          description:
-            "IA conversacional atendendo 22 marcas em produção como serviços isolados em Kubernetes — uma máquina de estados escrita à mão em LangGraph, com tool calling, retrieval híbrido BM25 + FAISS, memória por cliente, guardrails e transferência para humano, com tracing via Langfuse e LangSmith.",
+          title: "support-router-lora",
+          kind: "Open source · experimento",
+          role: "Autor único",
+          problem:
+            "Um modelo pequeno, ajustado em uma única placa de vídeo de 6 GB, consegue assumir a etapa de roteamento no lugar de um modelo grande com prompt?",
+          highlights: [
+            "Montei um dataset rotulado (escrito com o Claude e revisado por mim) com casos difíceis separados para teste, e uma checagem de que nenhuma mensagem de teste é paráfrase de uma de treino.",
+            "Comparei com regras por palavra-chave, o modelo sem ajuste e dois modelos com prompt, usando o prompt de roteamento de produção sem alterações.",
+            "Li os erros, não só a nota: o modelo aprendeu palavras-chave em vez das fronteiras entre categorias, e errou o roteamento de relatos de segurança.",
+          ],
+          outcome:
+            "A resposta foi não para os casos difíceis: 96% em dados de validação fáceis, mas 74% em mensagens ambíguas, contra 97% do modelo grande. Publiquei o resultado negativo com seus limites e o próximo passo que eu tentaria.",
+          stack: ["Python", "PyTorch", "LoRA", "Hugging Face"],
+          repoUrl: "https://github.com/feliperaro/support-router-lora",
+        },
+        {
+          title: "Plataforma multi-tenant de agentes de IA",
+          kind: "Produção · BasicX Solutions",
+          role: "Co-construída com um colega",
+          problem:
+            "Empresas queriam um assistente no WhatsApp com a voz da marca, que conhecesse o catálogo e passasse para uma pessoa na hora certa, e cada marca precisava de uma configuração diferente.",
+          highlights: [
+            "A conversa é uma máquina de estados explícita, não um prompt único: classificação, retrieval, uso de ferramentas, revisão por um supervisor e transferência para humano são estados separados, com memória em checkpoints.",
+            "Regras que precisam ser exatas, como restrição de idade e gatilhos de crise, ficam em código e testes, não no prompt.",
+            "Cada marca tem seu serviço isolado, sua base de conhecimento e uma configuração validada e versionada, então a mudança de um cliente não toca o outro.",
+            "Tracing de ponta a ponta, com testes de concorrência para as falhas que só aparecem com várias réplicas no ar.",
+          ],
+          outcome:
+            "Em produção para 22 marcas em saúde, varejo, mercado imobiliário e outros setores. Trabalho para clientes, por isso não há repositório público.",
           stack: ["LangGraph", "Python", "FastAPI", "Kubernetes"],
         },
         {
-          title: "Suíte de RPA para Saúde",
-          description:
-            "Mais de 20 automações para processos de provedores de saúde, entregues de ponta a ponta — do levantamento de requisitos à produção — eliminando mais de 500 horas de processamento manual por mês em diferentes frentes do negócio e movimentando dezenas de milhares de registros mensais.",
-          stack: ["Python", "RPA", "Selenium"],
+          title: "Um copiloto que sabe quando os dados não bastam",
+          kind: "Produção · BasicX Solutions",
+          role: "Construí partes dele, junto com colegas",
+          problem:
+            "Quando alguém faz uma pergunta de negócio a um copiloto de dados, precisa saber se pode confiar no número. Um valor plausível vindo de dados incompletos é pior do que nenhum valor.",
+          highlights: [
+            "As respostas vêm de definições certificadas de indicadores e dizem quanto do período pedido realmente tem dado, em vez de preencher a lacuna em silêncio.",
+            "Tabelas com dados pessoais são protegidas por política: acesso somente agregado, supressão de grupos muito pequenos e detecção de colunas que identificam pessoas.",
+            "Uma nova versão do copiloto passa por um canal de candidato, só para administradores, com dado real, antes de qualquer outra pessoa a ver, apoiado por cenários de ensaio rodados contra o modelo real.",
+          ],
+          outcome:
+            "Um copiloto capaz de dizer que não tem dados suficientes para uma pergunta, e um caminho de release que pega regressões antes dos usuários. Trabalho para clientes, por isso não há repositório público.",
+          stack: ["JavaScript", "MCP", "Claude"],
         },
         {
-          title: "Automação de Rastreio nos Correios",
-          description:
-            "RPA em Python contra um site sem API: conduz o rastreio de encomendas via Selenium, com logging estruturado e saída em JSON. Pequeno, público e representativo do trabalho de automação que, de resto, está todo sob NDA.",
-          stack: ["Python", "Selenium"],
-          repoUrl: "https://github.com/feliperaro/automacao-correios",
+          title: "Automação de operações de saúde",
+          kind: "Produção · Fiibo",
+          role: "Responsável de ponta a ponta por cada automação",
+          problem:
+            "O back office de um provedor de saúde rodava em trabalho manual repetitivo, espalhado por várias frentes, e boa parte dele vivia em sistemas sem API.",
+          highlights: [
+            "Conduzi cada uma das mais de 20 automações desde observar como o trabalho acontece de fato, incluindo as exceções, até o deploy e o suporte.",
+            "Operei interfaces web, desktop e baseadas em imagem onde nada mais conectava, em Python.",
+            "Adicionei dashboards de monitoramento para que quem dependia de uma automação visse falhas e vazão sem precisar me perguntar.",
+          ],
+          outcome:
+            "Mais de 500 horas de processamento manual por mês eliminadas, uma estimativa minha de limite inferior, além de uma classe de erro de digitação que deixou de acontecer.",
+          stack: ["Python", "RPA", "Selenium", "OpenCV"],
         },
       ],
     },
@@ -529,7 +663,7 @@ export const content: Record<Locale, Dictionary> = {
     },
     contact: {
       title: "Entre em contato",
-      text: "Aberto a oportunidades com pessoas e empresas focadas em mudar o mundo através de tecnologia, automação e inovação. Tem um projeto em mente ou quer colaborar? Minha caixa de entrada está sempre aberta.",
+      text: "Aberto a oportunidades com pessoas e empresas focadas em mudar o mundo através de tecnologia e inovação. Tem um projeto em mente ou quer colaborar?",
       cta: "Diga olá",
     },
     footer: {
@@ -537,13 +671,13 @@ export const content: Record<Locale, Dictionary> = {
       rights: "Todos os direitos reservados",
     },
     feroq: {
-      eyebrow: "Consultoria independente · Desde 2021",
-      tagline: "Agentes de IA e automação de processos, de ponta a ponta.",
+      eyebrow: "IA · Automação · Software — desde 2021",
+      tagline: "Agentes de IA, automação de processos e software sob medida, feitos para rodar em produção.",
       intro:
-        "A FEROQ é como atendo clientes diretamente: IA aplicada, automação inteligente de processos e o software que precisa existir em volta disso. Um engenheiro, responsável desde a primeira conversa de levantamento até o suporte em produção — sem repasses, sem gerente de conta, sem ninguém entre você e quem escreve o código.",
+        "A FEROQ constrói agentes de IA, automação inteligente de processos e o software em volta disso para empresas que precisam de resultado, não de experimento. Cada projeto é conduzido de ponta a ponta, da primeira conversa de levantamento ao suporte em produção: um único ponto de contato, sem repasses e com acesso direto à engenharia.",
       ctaPrimary: "Vamos conversar",
-      ctaSecondary: "Ver meu trabalho de engenharia",
-      servicesTitle: "O que eu assumo",
+      ctaSecondary: "Conheça o fundador",
+      servicesTitle: "O que entregamos",
       services: [
         {
           title: "Agentes de IA que aguentam produção",
@@ -558,38 +692,38 @@ export const content: Record<Locale, Dictionary> = {
         {
           title: "O software em volta",
           description:
-            "APIs, ferramentas internas, dashboards e aplicações web em TypeScript e Python. O trabalho de integração que torna uma automação realmente útil costuma ser a maior parte do serviço, então eu faço isso também.",
+            "APIs, ferramentas internas, dashboards e aplicações web em TypeScript e Python. O trabalho de integração que torna uma automação realmente útil costuma ser a maior parte do serviço, por isso faz parte de todo projeto.",
         },
       ],
-      approachTitle: "Como eu trabalho",
+      approachTitle: "Como trabalhamos",
       approach: [
         {
           title: "Levantamento antes do código",
           description:
-            "Começo observando o que de fato acontece hoje, incluindo as exceções que seu time resolve no automático sem nem perceber. A maioria dos projetos de automação falha aí, não no código.",
+            "Todo projeto começa mapeando o que de fato acontece hoje, incluindo as exceções que seu time resolve no automático sem nem perceber. A maioria dos projetos de automação falha aí, não no código.",
         },
         {
-          title: "Uma pessoa responsável",
+          title: "Responsabilidade de ponta a ponta",
           description:
-            "Você fala diretamente comigo em requisitos, arquitetura, entrega e suporte. Nada se perde sendo repassado entre um vendedor, um analista e um desenvolvedor.",
+            "Requisitos, arquitetura, entrega e suporte ficam com um único responsável. Nada se perde sendo repassado entre um vendedor, um analista e um desenvolvedor.",
         },
         {
           title: "Feito para ser mantido",
           description:
-            "Testes automatizados, CI/CD e monitoramento desde o início. O que eu entrego precisa continuar rodando quando eu não estiver olhando, e fazer sentido para quem pegar depois.",
+            "Testes automatizados, CI/CD e monitoramento desde o primeiro dia. O que entregamos continua rodando sem supervisão e faz sentido para quem for manter depois.",
         },
       ],
-      aboutTitle: "Com quem você vai trabalhar",
+      aboutTitle: "Liderança",
       aboutParagraphs: [
-        "A FEROQ sou eu — Felipe Ramos Roque, engenheiro de IA aplicada, em São Paulo. Atendo clientes de forma independente sob esse nome desde 2021, em paralelo a posições full-time de engenharia.",
-        "No dia a dia ajudo a construir e opero uma plataforma multi-tenant de agentes de IA rodando em produção sobre Kubernetes: máquinas de estado em LangGraph com retrieval híbrido, guardrails e tracing de ponta a ponta. Antes de migrar para arquitetura de agentes, entreguei mais de 20 automações de RPA em produção para operações de saúde — e é por isso que enxergo IA de um jeito diferente: sei o que quebra em um processo de negócio, não apenas como contornar com prompt.",
-        "Português nativo, inglês fluente. Atendo clientes remotamente no mundo todo a partir do UTC−3, com sobreposição a um dia comercial inteiro nos EUA.",
+        "A FEROQ foi fundada em 2021 por Felipe Ramos Roque, engenheiro de IA aplicada em São Paulo, que conduz pessoalmente cada projeto.",
+        "Sua trajetória cobre os dois lados da mudança na automação corporativa: mais de 20 automações de RPA em produção para operações de saúde e, hoje, plataformas multi-tenant de agentes de IA em produção — máquinas de estado em LangGraph com retrieval híbrido, guardrails e tracing de ponta a ponta. Por isso a FEROQ aborda IA a partir do processo de negócio, não do prompt.",
+        "Atendemos clientes no mundo todo, remotamente, a partir do UTC−3 — com sobreposição total ao horário comercial dos EUA — em português ou inglês.",
       ],
       contactTitle: "Tem um processo que vale automatizar?",
       contactText:
-        "Me conte como o trabalho funciona hoje — o que seu time faz na mão, onde quebra e quanto isso custa. Se fizer sentido, eu digo como abordaria. Se não fizer, eu falo também.",
-      contactCta: "Me mande um e-mail",
-      backLink: "Portfólio de engenharia do Felipe",
+        "Conte como o trabalho funciona hoje — o que seu time faz na mão, onde quebra e quanto isso custa. Se fizer sentido, você recebe uma proposta clara de como abordaríamos. Se não fizer, dizemos também.",
+      contactCta: "Fale com a gente",
+      backLink: "Portfólio de engenharia do fundador",
     },
   },
 };

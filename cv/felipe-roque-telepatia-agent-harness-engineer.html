@@ -1,0 +1,218 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<title>Felipe Roque - Applied AI Engineer (Telepatia) - CV</title>
+<style>
+  /* ATS-safe: single column, no tables, no floats, no columns, no images, black text. */
+  @page { size: A4; margin: 14mm 15mm; }
+
+  html { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+
+  body {
+    font-family: Calibri, "Segoe UI", Arial, sans-serif;
+    font-size: 10pt;
+    line-height: 1.22;
+    color: #000;
+    background: #fff;
+    max-width: 190mm;
+    margin: 0 auto;
+    padding: 14mm 15mm;
+    /* ATS: keep fi/fl/ff out of the PDF text layer, or "Artificial" extracts as
+       "Arti<ligature>cial" and keyword matching misses it. */
+    font-variant-ligatures: none;
+    -webkit-font-feature-settings: "liga" 0, "clig" 0;
+    font-feature-settings: "liga" 0, "clig" 0;
+  }
+
+  h1 {
+    font-size: 18pt;
+    line-height: 1.1;
+    margin: 0 0 2pt;
+    letter-spacing: 0.3pt;
+  }
+
+  .headline {
+    font-size: 11pt;
+    font-weight: bold;
+    margin: 0 0 4pt;
+  }
+
+  .contact {
+    font-size: 9pt;
+    margin: 0 0 12pt;
+  }
+
+  h2 {
+    font-size: 10.5pt;
+    text-transform: uppercase;
+    letter-spacing: 0.6pt;
+    margin: 9pt 0 3pt;
+    padding-bottom: 2pt;
+    border-bottom: 1pt solid #000;
+  }
+
+  h3 {
+    font-size: 10pt;
+    margin: 6pt 0 0;
+  }
+
+  .meta {
+    font-size: 9pt;
+    font-style: italic;
+    margin: 0 0 3pt;
+  }
+
+  p { margin: 0 0 5pt; }
+
+  ul { margin: 2pt 0 4pt; padding-left: 15pt; }
+  li { margin-bottom: 1.5pt; break-inside: avoid; page-break-inside: avoid; }
+
+  .skills p { margin: 0 0 3pt; }
+
+  a { color: #000; text-decoration: none; }
+
+  /* Keep a job block from splitting across pages where the browser allows it. */
+  .entry { break-inside: avoid; page-break-inside: avoid; }
+  .entry.long { break-inside: auto; page-break-inside: auto; }
+
+  @media print {
+    body { padding: 0; max-width: none; }
+  }
+</style>
+</head>
+<body>
+
+<h1>Felipe Ramos Roque</h1>
+<p class="headline">Applied AI Engineer | Production AI Agents, Context Engineering &amp; Evaluation | Python, LangGraph</p>
+<p class="contact">
+  São Paulo, Brazil (UTC-3) &bull; feliperoque.dev@gmail.com<br />
+  linkedin.com/in/feliperamosroque &bull; github.com/feliperaro &bull; feliperamosroque.vercel.app<br />
+  Remote, Latin America - full overlap with US business hours
+</p>
+
+<h2>Professional Summary</h2>
+<p>
+  Applied AI engineer who keeps agents running in production and decides, case by case, whether a problem needs better
+  context, a router, deterministic code, or a model. Co-build and operate a multi-tenant agent platform serving 22 client
+  brands, including healthcare, built on explicit LangGraph state machines with hybrid retrieval, per-customer memory, a
+  routing agent with specialists, output guardrails, and traced runs. Built parts of a copilot that answers from
+  certified business definitions and states how much of the requested period actually has data. Evaluation is how I work:
+  behavioral test suites, CI-gated scoring, and rehearsal on the real model before release. Five years of process
+  automation before that, including healthcare operations. Postgraduate in Artificial Intelligence for Developers
+  (coursework included LLM fine-tuning and RAG). Fluent in English and Portuguese.
+</p>
+
+<h2>Technical Skills</h2>
+<div class="skills">
+  <p><strong>Context Engineering &amp; Retrieval:</strong> Retrieval-Augmented Generation (RAG), Hybrid Retrieval (BM25 + FAISS), Reciprocal Rank Fusion, Cross-Encoder Reranking, Vector Stores (FAISS, Chroma), Embeddings, Per-Tenant Knowledge Bases, Conversation Memory &amp; Checkpointing, Context Management</p>
+  <p><strong>Agents &amp; Routing:</strong> LangGraph (StateGraph), LangChain, Multi-Agent Systems, Routing Agent with Specialists, Task Decomposition, Intent Classification, Tool Use &amp; Function Calling, Human-in-the-Loop Handoff, LLM Integration (OpenAI, Anthropic, Azure OpenAI)</p>
+  <p><strong>Evaluation &amp; Observability:</strong> Behavioral Test Suites, CI-Gated Evaluation Scored on Behavior Rather Than Wording, Pre-Release Rehearsal on the Real Model, Answer Rating Feedback, Tracing (Langfuse, LangSmith, OpenTelemetry), Production Monitoring</p>
+  <p><strong>Safety &amp; Privacy:</strong> Output Guardrails, Least-Privilege Access for Agent Tools, Aggregate-Only Data Scopes, Small-Group Suppression, Human Approval Gates</p>
+  <p><strong>Model Training (coursework):</strong> LoRA / QLoRA Supervised Fine-Tuning, Training-Dataset Preparation, Unsloth, Hugging Face Transformers and TRL</p>
+  <p><strong>Software Engineering:</strong> Python, TypeScript, SQL, FastAPI, Node.js, React, Automated Testing, CI/CD, Git, Docker, Kubernetes, PostgreSQL, MongoDB, Redis</p>
+  <p><strong>Automation &amp; Integration:</strong> RPA, n8n, ERP / CRM / WMS / Ticketing Integration, WhatsApp Business Platform, Webhooks</p>
+  <p><strong>Working With People:</strong> Requirements discovery with process owners; turning domain rules into testable behavior; written design notes and decision records</p>
+  <p><strong>Ownership &amp; Judgment:</strong> Owning systems from discovery to production support; deciding what an agent must refuse or escalate; reviewing AI-generated code before it ships</p>
+</div>
+
+<h2>Professional Experience</h2>
+
+<div class="entry long">
+  <h3>AI Engineer</h3>
+  <p class="meta">BasicX Solutions - São Paulo, SP, Brazil | October 2025 - Present</p>
+  <ul>
+    <li>Co-build and operate a multi-tenant conversational AI platform on WhatsApp, deployed as isolated Kubernetes services for 22 client brands across healthcare, veterinary, retail, real estate, fitness, and beauty. I own agents in production: monitoring, failure modes, and fixes.</li>
+    <li>Built hybrid retrieval (BM25 and FAISS fused with Reciprocal Rank Fusion, cross-encoder reranking) over per-tenant stores, with per-customer memory and checkpointed conversation state.</li>
+    <li>Designed the routing layer: an intent-classifying hand-built LangGraph StateGraph and up to nine named specialists per tenant, each bound to its own knowledge base and tools, with an LLM supervisor and human-handoff detection.</li>
+    <li>Implemented a supervisor and guardrail layer enforcing brand voice, output format, age gating, and crisis-trigger detection, backed by a behavioral test suite - rules that must be exact live in code and tests, not in the prompt.</li>
+    <li>Instrumented production agents with Langfuse, LangSmith, and OpenTelemetry tracing, and hardened handoff locking with multi-replica concurrency tests.</li>
+    <li>On the company's data platform, built parts of a copilot that answers from certified metric definitions: answers state how much of the requested period actually has data, and tables holding personal data are protected by policy (aggregate-only tool scope, small-group suppression, person-column detection).</li>
+    <li>Made copilot releases safer: an admin-only candidate channel to test a new version on real data before rollout, local rehearsal scenarios run against the real model and production image, and in-product answer ratings that feed a suggestions queue.</li>
+    <li>Use Claude Code daily for development and review, checking AI-generated code before it reaches the shared tests and CI.</li>
+  </ul>
+</div>
+
+<div class="entry">
+  <h3>Founder &amp; Principal Consultant</h3>
+  <p class="meta">FEROQ - Worldwide | 2021 - Present</p>
+  <ul>
+    <li>Independent consultancy delivering AI agents, intelligent process automation, and full-stack applications across healthcare, finance, and logistics, owning each engagement from requirements discovery through deployment and support.</li>
+  </ul>
+</div>
+
+<div class="entry">
+  <h3>Senior RPA Developer</h3>
+  <p class="meta">Fiibo - Fortaleza, CE, Brazil | April 2024 - September 2025</p>
+  <ul>
+    <li>Delivered 20+ production automations for healthcare provider operations, owning each end to end from process discovery and documentation through development, deployment, and support.</li>
+    <li>Replaced manual back-office workflows across multiple business fronts, removing over 500 hours of manual processing per month and eliminating a class of data-entry error.</li>
+    <li>Built AI agents and n8n automations for internal teams and client accounts, and Python automations (Selenium, Pandas, OpenCV) for interfaces with no API, with dashboards for failures and throughput.</li>
+  </ul>
+</div>
+
+<div class="entry">
+  <h3>RPA Analyst Developer</h3>
+  <p class="meta">Cadmus IT Solutions - São Paulo, SP, Brazil | March 2022 - September 2022</p>
+  <ul>
+    <li>Automated employee onboarding and offboarding across HR, IT asset management, and finance, working directly with process owners - including correcting inherited automations whose business logic did not match what they needed.</li>
+    <li>Led the Python RPA squad's technical work, guiding one to two developers and up to three interns, and introduced the team's first standards for project structure, code review, and documentation.</li>
+  </ul>
+</div>
+
+<div class="entry">
+  <h3>Python Developer</h3>
+  <p class="meta">BPA Technologies - São Paulo, SP, Brazil | December 2020 - March 2022</p>
+  <ul>
+    <li>Delivered process automation into client operations across insurance, healthcare, financial services, logistics, and consumer products at an RPA-as-a-service provider, owning four to five automations from discovery through rollout and production support.</li>
+  </ul>
+</div>
+
+<h2>Selected Projects</h2>
+
+<div class="entry">
+  <h3>support-agent - Python, LangGraph, Anthropic API, Pytest, GitHub Actions</h3>
+  <ul>
+    <li>Open-source support agent (github.com/feliperaro/support-agent) built to show production practice: a LangGraph classify-retrieve-act loop with hybrid retrieval, tool-level access control that refuses privileged actions before identity is verified, and output guardrails that block invented pricing.</li>
+    <li>Paired with an evaluation harness that scores behavior structurally - tool calls, refusals, trajectory order, retrieval grounding - rather than response wording, running on a fresh clone with no API key and gated in CI against a score floor.</li>
+  </ul>
+</div>
+
+<h2>Selected Projects</h2>
+
+<div class="entry">
+  <h3>support-agent - Python, LangGraph, Anthropic API, Pytest, GitHub Actions</h3>
+  <ul>
+    <li>Open-source support agent (github.com/feliperaro/support-agent): hybrid retrieval, tool-level access control that refuses privileged actions before identity is verified, and output guardrails that block invented pricing, with an evaluation harness that scores behavior structurally and runs in CI with no API key.</li>
+  </ul>
+</div>
+
+<div class="entry">
+  <h3>support-router-lora - Python, PyTorch, LoRA, Hugging Face</h3>
+  <ul>
+    <li>Fine-tuned a 1.5B model on a 6 GB GPU to route support messages and scored it against keyword rules, the untuned model, and two prompted models (github.com/feliperaro/support-router-lora). Reached 96% on validation but 74% on a hard ambiguous set against 97% for the large model, and misrouted security reports; published the negative result with its limits.</li>
+  </ul>
+</div>
+
+<h2>Education</h2>
+
+<div class="entry">
+  <h3>Postgraduate Degree, Artificial Intelligence for Developers</h3>
+  <p class="meta">FIAP (Postech) - São Paulo, Brazil | August 2024 - June 2025</p>
+  <ul><li>Coursework included LLM fine-tuning (LoRA supervised fine-tuning with Unsloth) and RAG over documents.</li></ul>
+</div>
+<div class="entry">
+  <h3>Associate Degree, Information Technology</h3>
+  <p class="meta">Tamwood Careers College - Toronto, Canada | July 2023 - December 2023</p>
+</div>
+<div class="entry">
+  <h3>Bachelor's Degree, Systems Analysis and Development</h3>
+  <p class="meta">FIAP - São Paulo, SP, Brazil | February 2020 - December 2021</p>
+</div>
+<div class="entry">
+  <h3>Technical Degree, Information Technology</h3>
+  <p class="meta">Senac - Taboão da Serra, SP, Brazil | February 2019 - July 2020</p>
+</div>
+
+</body>
+</html>

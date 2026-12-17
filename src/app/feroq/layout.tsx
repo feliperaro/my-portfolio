@@ -5,15 +5,15 @@ import type { Metadata } from "next";
 // metadata themselves.
 export const metadata: Metadata = {
   // Absolute, so the root layout's "%s — Felipe Ramos Roque" template does not
-  // append a second dash-clause to a title that already names the practice.
+  // append a second dash-clause to a title that already names the business.
   title: { absolute: "FEROQ — AI & Automation Consultancy" },
   description:
-    "FEROQ is Felipe Ramos Roque's independent consultancy: AI agents that run in production, intelligent process automation, and the software around them. One engineer, accountable end to end.",
+    "FEROQ builds AI agents, intelligent process automation and custom software for businesses, delivered end to end, from discovery to production support.",
   alternates: { canonical: "/feroq" },
   openGraph: {
     title: "FEROQ — AI & Automation Consultancy",
     description:
-      "AI agents that run in production, intelligent process automation, and the software around them. One engineer, accountable end to end.",
+      "AI agents, intelligent process automation and custom software, built to run in production and owned end to end.",
     url: "https://feliperamosroque.vercel.app/feroq",
     type: "website",
   },
