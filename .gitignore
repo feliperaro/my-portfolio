@@ -36,3 +36,6 @@ next-env.d.ts
 
 # generated CV artifacts (rebuild with: python cv/build-docx.py)
 cv/*.docx
+
+# Python bytecode from cv/build-docx.py
+__pycache__/

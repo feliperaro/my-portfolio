@@ -9,8 +9,6 @@ export default function Hero() {
 
   return (
     <section className="section-container flex min-h-[calc(100svh-4rem)] flex-col justify-center py-16 sm:py-20">
-      <p className="mb-4 font-mono text-sm text-accent">{t.hero.greeting}</p>
-
       <h1 className="text-balance text-3xl font-bold tracking-tight text-text sm:text-5xl lg:text-6xl">
         Felipe Ramos Roque
       </h1>

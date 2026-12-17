@@ -12,6 +12,7 @@ export default function Navbar() {
     { label: t.nav.about, href: "/#about" },
     { label: t.nav.skills, href: "/#skills" },
     { label: t.nav.experience, href: "/#experience" },
+    { label: t.nav.contact, href: "/#contact" },
   ];
 
   const toggleLocale = () => setLocale(locale === "en" ? "pt" : "en");
@@ -20,18 +21,6 @@ export default function Navbar() {
   return (
     <header className="nav-surface sticky top-0 z-50 border-b border-border backdrop-blur">
       <nav className="section-container relative flex h-16 items-center justify-between">
-        {/*
-          Brand — also the only way back to the home page from /feroq, which
-          otherwise had no route home in the chrome at all.
-        */}
-        <Link
-          href="/"
-          aria-label="Felipe Ramos Roque — home"
-          className="font-mono text-sm font-semibold tracking-tight text-text transition-colors hover:text-accent"
-        >
-          felipe<span className="text-accent">.</span>roque
-        </Link>
-
         {/* Desktop links — centered */}
         <ul className="absolute left-1/2 hidden -translate-x-1/2 items-center gap-8 md:flex">
           {links.map((link) => (
@@ -65,19 +54,6 @@ export default function Navbar() {
             </button>
           </li>
         </ul>
-
-        {/*
-          Contact — right side. The links above are absolutely positioned so
-          they centre on the viewport rather than on the remaining space, which
-          leaves only the brand and this in the flow. ml-auto is what pins it
-          right; without it, justify-between parks it next to the brand.
-        */}
-        <Link
-          href="/#contact"
-          className="ml-auto hidden rounded-lg bg-accent px-4 py-2 text-sm font-medium text-white transition-colors hover:bg-accent-hover md:block"
-        >
-          {t.nav.contact}
-        </Link>
 
         {/* Mobile controls */}
         <div className="ml-auto flex items-center gap-2 md:hidden">
@@ -127,19 +103,17 @@ export default function Navbar() {
         aria-hidden={!open}
       >
         <ul className="flex flex-col gap-1 border-t border-border px-6 py-4">
-          {[...links, { label: t.nav.contact, href: "/#contact" }].map(
-            (link) => (
-              <li key={link.href}>
-                <Link
-                  href={link.href}
-                  onClick={() => setOpen(false)}
-                  className="block py-2.5 text-base text-text-muted transition-colors hover:text-text"
-                >
-                  {link.label}
-                </Link>
-              </li>
-            )
-          )}
+          {links.map((link) => (
+            <li key={link.href}>
+              <Link
+                href={link.href}
+                onClick={() => setOpen(false)}
+                className="block py-2.5 text-base text-text-muted transition-colors hover:text-text"
+              >
+                {link.label}
+              </Link>
+            </li>
+          ))}
         </ul>
       </div>
     </header>
